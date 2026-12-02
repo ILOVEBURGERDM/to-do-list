@@ -67,6 +67,20 @@ class LibraryUI {
     this.addBtn.addEventListener("click", () => this.dialog.showModal());
     this.cancelBtn.addEventListener("click", () => this.closeDialog());
     this.form.addEventListener("submit", (event) => this.submitItem(event));
+
+    this.container.addEventListener("click", (event) => {
+      if (!event.target.closest(".delete")) return;
+
+      const task = event.target.closest(".task");
+      if (!confirm("Delete this task?")) return;
+      this.deleteItem(task.dataset.id);
+    });
+  }
+
+  deleteItem(id) {
+    this.items = this.items.filter((i) => i.id !== id); // remove from the array
+    this.container.querySelector(`[data-id="${id}"]`).remove(); // remove from the page
+    this.save(); // update localStorage
   }
 
   closeDialog() {
