@@ -41,10 +41,18 @@
 
 .task-right {
   display: grid;
-  grid-template-columns: 60px 10px 10px;
+  grid-template-columns: 100px 100px 10px 10px;
   gap: 20px;
   justify-content: right;
   align-items: center;
+}
+
+.task-category {
+  text-align: right;
+}
+
+.task-date {
+  text-align: right;
 }
 
 .addbtn {
@@ -67,6 +75,11 @@
 }
 
 #cancel {
+  height: 25px;
+  width: 25px;
+}
+
+#edit-cancel {
   height: 25px;
   width: 25px;
 }

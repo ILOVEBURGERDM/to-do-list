@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title><to-do-list></to-do-list></title>
-    <link rel="stylesheet" href="universal.css" />
-    <link rel="stylesheet" href="sidebar.css" />
-    <link rel="stylesheet" href="main.css" />
+    <link rel="stylesheet" href="css/universal.css" />
+    <link rel="stylesheet" href="css/sidebar.css" />
+    <link rel="stylesheet" href="css/main.css" />
     <script src="index.js" defer></script>
   </head>
   <body>
@@ -41,21 +41,25 @@
         <div class="categories">
           <h2>Categories</h2>
           <div class="category-button">
+            <div id="all" class="cat-box">
+              <img src="svg/tag.svg" class="svg" />
+              <p class="task-name">All Tasks</p>
+            </div>
             <div id="work" class="cat-box">
               <img src="svg/tag.svg" class="svg" />
-              <p>Work</p>
+              <p class="task-name">Work</p>
             </div>
             <div id="personal" class="cat-box">
               <img src="svg/tag.svg" class="svg" />
-              <p>Personal</p>
+              <p class="task-name">Personal</p>
             </div>
             <div id="school" class="cat-box">
               <img src="svg/tag.svg" class="svg" />
-              <p>School</p>
+              <p class="task-name">School</p>
             </div>
             <div id="long-term" class="cat-box">
               <img src="svg/tag.svg" class="svg" />
-              <p>Long-term</p>
+              <p class="task-name">Long-term</p>
             </div>
           </div>
         </div>
@@ -70,31 +74,33 @@
             <div class="task">
               <div class="task-left">
                 <input type="checkbox" class="tick" />
-                <p>Walk the dog</p>
+                <p class="task-description">Walk the dog</p>
               </div>
               <div class="task-right">
-                <p>1/10/2026</p>
-                <img src="svg/pencil.svg" class="svg" class="edit" />
-                <img src="svg/delete.svg" class="svg" class="delete" />
+                <p class="task-category">Personal</p>
+                <p class="task-date">01-10-2026</p>
+                <img src="svg/pencil.svg" class="svg edit" />
+                <img src="svg/delete.svg" class="svg delete" />
               </div>
             </div>
             <div class="task">
               <div class="task-left">
                 <input type="checkbox" class="tick" />
-                <p>Finish Project</p>
+                <p class="task-description">Finish Project</p>
               </div>
               <div class="task-right">
-                <p>4/10/2026</p>
-                <img src="svg/pencil.svg" class="svg" class="edit" />
-                <img src="svg/delete.svg" class="svg" class="delete" />
+                <p class="task-category">School</p>
+                <p class="task-date">04-10-2026</p>
+                <img src="svg/pencil.svg" class="svg edit" />
+                <img src="svg/delete.svg" class="svg delete" />
               </div>
             </div>
             <div class="addbtn">
               <img src="svg/plus-box-outline.svg" class="svg" />
-              <p>Add New Task</p>
+              <p class="task-description">Add New Task</p>
             </div>
 
-            <dialog id="form-dialog">
+            <dialog class="form-dialog" id="add-form">
               <div class="form-container">
                 <form>
                   <div class="top-section">
@@ -107,6 +113,7 @@
                       type="text"
                       id="input-title"
                       placeholder="e.g., Walk Dog"
+                      required
                     />
                   </div>
                   <div class="form-section">
@@ -119,21 +126,69 @@
                   </div>
                   <div class="form-section">
                     <h3>CATEGORY</h3>
-                    <input
-                      type="text"
-                      id="input-title"
-                      placeholder="e.g., Walk Dog"
-                    />
+                    <select id="input-category">
+                      <option value="Work">Work</option>
+                      <option value="Personal">Personal</option>
+                      <option value="School">School</option>
+                      <option value="Long-term">Long-term</option>
+                    </select>
                   </div>
                   <div class="form-section">
                     <h3>DUE DATE</h3>
                     <input
                       type="date"
                       id="input-date"
-                      placeholder="1/10/2026"
+                      placeholder="1-10-2026"
+                      required
                     />
                   </div>
                   <button id="add-button">ADD TASK</button>
+                </form>
+              </div>
+            </dialog>
+            <dialog class="form-dialog" id="edit-form">
+              <div class="form-container">
+                <form>
+                  <div class="top-section">
+                    <h2>Edit Task</h2>
+                    <button id="edit-cancel">X</button>
+                  </div>
+                  <div class="form-section">
+                    <h3>TITLE</h3>
+                    <input
+                      type="text"
+                      id="input-title"
+                      placeholder="e.g., Walk Dog"
+                      required
+                    />
+                  </div>
+                  <div class="form-section">
+                    <h3>DESCRIPTION</h3>
+                    <input
+                      type="text"
+                      id="input-description"
+                      placeholder="e.g., Walk at the park"
+                    />
+                  </div>
+                  <div class="form-section">
+                    <h3>CATEGORY</h3>
+                    <select id="input-category">
+                      <option value="Work">Work</option>
+                      <option value="Personal">Personal</option>
+                      <option value="School">School</option>
+                      <option value="Long-term">Long-term</option>
+                    </select>
+                  </div>
+                  <div class="form-section">
+                    <h3>DUE DATE</h3>
+                    <input
+                      type="date"
+                      id="input-date"
+                      placeholder="1-10-2026"
+                      required
+                    />
+                  </div>
+                  <button id="add-button">EDIT TASK</button>
                 </form>
               </div>
             </dialog>
